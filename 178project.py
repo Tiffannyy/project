@@ -10,18 +10,20 @@ seed = 1234
 np.random.seed(seed)
 
 lin_configs = [
-    {"l1_ratio": 0, "C": 0.0001,},
-    {"l1_ratio": 0, "C": 1,},
-    {"l1_ratio": 0, "C": 10,},
-    {"l1_ratio": 1.0, "C": 1,},
+    {"l1_ratio": 0, "C": 1},
+    {"l1_ratio": 0, "C": 10},
+    {"l1_ratio": 0, "C": 50},
+    {"l1_ratio": 1.0, "C": 1},
     {"l1_ratio": 1.0, "C": 10},
     {"l1_ratio": 1.0, "C": 50},
-    {"l1_ratio": 0.5, "C": 0.0001,},
-    {"l1_ratio": 0.5, "C": 1,},
-    {"l1_ratio": 0.5, "C": 10,}
+    {"l1_ratio": 0.5, "C": 1},
+    {"l1_ratio": 0.5, "C": 10},
+    {"l1_ratio": 0.5, "C": 50}
 ]
 
-def linear_regression():
+#NOTE: Seems like higher inverse regularization strength performs better (overfits).
+#      The best config so far is {"l1_ratio": 1.0, "C": 50} with an accuracy of .624
+def logistic_regression():
     best_acc = 0
     best_config = None
 
@@ -35,6 +37,7 @@ def linear_regression():
     
     print(f"Best accuracy: {best_acc}")
     print(f"Best config: {best_config}")
+
 
 try:
     data = pd.read_csv('data/diabetic_data.csv')
@@ -51,7 +54,7 @@ try:
         x, y, train_size=.75, shuffle=True, random_state=seed
     )
 
-    linear_regression()
+    logistic_regression()
 
 except Exception as e:
     print(e)
